@@ -14,5 +14,5 @@ window.EMJEEKO = {
   art: [{title:'Adi Poduren', year:2025, type:'Music', description:'A released music collaboration with Kronixx', cover:'adi-poduren.webp', fallbackCover:'https://vikneshrajd.github.io/EMJEEKO/adi-poduren.webp',url:'https://open.spotify.com/track/2oO0ZXokAXyxmf1YCVQZTs' }],
   team: [{name:'EMJEEகோ', role:'Artist / Musician / Animator', initials:'EK', description:'Independent rap, music, animation and visual storytelling'}],
   production: [], // {title, year, type, description, cover, url}; add only confirmed upcoming work.
-  api: '', turnstile: ''
+  api: 'https://emjeeko-community.vikneshrajd2004.workers.dev', turnstile: '0x4AAAAAAG0yN4_euMl7SfU0'
 };
