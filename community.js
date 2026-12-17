@@ -40,5 +40,6 @@ function init(){
  }
  });document.head.append(s)
 }
-addEventListener('hashchange',init);init()
+addEventListener('hashchange',init);addEventListener('ek:chapterchange',init);init()
 })();
+
