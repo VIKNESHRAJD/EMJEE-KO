@@ -25,7 +25,12 @@ function init(){
  const s=document.createElement('script');
  s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
  s.onerror=()=>$('forumMode').textContent='Verification unavailable — reload to retry';
- s.onload=()=>window.turnstile.ready(()=>{
+ s.onload=()=>{
+ if(!window.turnstile){
+  $('forumMode').textContent='Verification unavailable — reload to retry';
+  return;
+ }
+
  for(const [id,path,out,success] of [['commentForm','/comments','commentStatus','Submitted for review'],['subscribeForm','/subscribe','subscribeStatus','If confirmation is needed, check your inbox']]){
  const f=$(id),button=f.querySelector('[type=submit]');
  let token='';
@@ -38,7 +43,7 @@ function init(){
  finally{token='';window.turnstile.reset(widget)}
  }
  }
- });document.head.append(s)
+ };document.head.append(s)
 }
 addEventListener('hashchange',init);addEventListener('ek:chapterchange',init);init()
 })();
